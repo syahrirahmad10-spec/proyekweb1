@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyek Kelompok 1 — Pemrograman Web Statistika B 2025</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f3f6fc;
+  --surface: #ffffff;
+  --sidebar: #141e33;
+  --sidebar-hover: #1f2e4d;
+  --primary: #ff6b35;
+  --primary-hover: #f2541b;
+  --secondary: #3b82f6;
+  --accent: #8b5cf6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 270px;
+  background: var(--sidebar);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 40;
+  transition: transform 0.25s ease;
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ff6b35, #f59e0b);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 20px;
+  flex: 1;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.nav-btn:hover {
+  background: var(--sidebar-hover);
+  color: #ffffff;
+}
+
+.nav-btn.active {
+  background: linear-gradient(135deg, var(--primary), #ff884d);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(255, 107, 53, 0.35);
+}
+
+.nav-ico {
+  font-size: 18px;
+}
+
+.nav-text {
+  flex: 1;
+}
+
+.nav-badge {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sidebar-footer {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.course-pill {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* MAIN WRAP */
+.main-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  background: var(--surface);
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 20px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.topbar h1 {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.topbar-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.status-pill {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status-pill.closed {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.content-area {
+  padding: 26px 28px;
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+}
+
+.page {
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO & BERANDA */
+.hero-card {
+  background: linear-gradient(135deg, #1e293b 0%, #312e81 55%, #ff6b35 130%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero-card h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.hero-card p {
+  max-width: 700px;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.bg-blue { background: #dbeafe; }
+.bg-orange { background: #ffedd5; }
+.bg-purple { background: #ede9fe; }
+.bg-green { background: #d1fae5; }
+
+.stat-label {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.stat-val {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.feature-ico {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.feature-card h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.feature-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.feature-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* GRID & CARD */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tag {
+  background: #f1f5f9;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* FORM & BUTTONS */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #f8fafc;
+  color: var(--text);
+  transition: border-color 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #ffffff;
+}
+
+.input-row,
+.btn-row,
+.controls-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.input-row input {
+  flex: 1;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-lg { padding: 13px 20px; font-size: 15px; }
+.btn-sm { padding: 6px 11px; font-size: 12.5px; }
+.btn-block { width: 100%; }
+
+.btn-primary { background: var(--primary); color: #ffffff; }
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-secondary { background: var(--secondary); color: #ffffff; }
+.btn-secondary:hover { background: #2563eb; }
+
+.btn-warning { background: var(--warning); color: #ffffff; }
+.btn-warning:hover { background: #d97706; }
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+
+.btn-danger-outline {
+  background: #fff5f5;
+  color: var(--danger);
+  border: 1.5px solid #fecaca;
+}
+.btn-danger-outline:hover { background: #fee2e2; }
+
+.feedback-msg {
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--primary);
+  min-height: 20px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 18px 0;
+}
+
+/* CHIPS */
+.chip-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+
+.chip-container.compact {
+  max-height: 180px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chip.picked {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.chip-del {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.chip-del:hover { color: var(--danger); }
+
+/* VOTING */
+.subtab-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.subtab-btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.subtab-btn.active {
+  background: var(--sidebar);
+  color: #ffffff;
+  border-color: var(--sidebar);
+}
+
+.subtab-panel { display: none; }
+.subtab-panel.active { display: block; }
+
+.candidate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.candidate-option {
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: all 0.15s ease;
+}
+
+.candidate-option:hover {
+  border-color: var(--primary);
+}
+
+.candidate-option.selected {
+  border-color: var(--primary);
+  background: #fff7ed;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.2);
+}
+
+.candidate-avatar {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.candidate-name {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.badge-status {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-status.closed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.announcement-box {
+  background: #f8fafc;
+  border-left: 4px solid var(--primary);
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+/* TABLE & BAR CHART */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: #f8fafc;
+  font-weight: 700;
+}
+
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  height: 200px;
+  padding: 18px 8px 0;
+  border-bottom: 2px solid var(--border);
+  margin-top: 14px;
+}
+
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+  height: 100%;
+}
+
+.bar-fill {
+  width: min(100%, 52px);
+  background: linear-gradient(180deg, var(--primary), #fb923c);
+  border-radius: 8px 8px 0 0;
+  transition: height 0.3s ease;
+}
+
+.bar-val {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.bar-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 6px;
+  text-align: center;
+  word-break: break-word;
+}
+
+.scroll-box {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+/* UNDIAN */
+.draw-stage {
+  background: linear-gradient(135deg, #eef2ff, #fff7ed);
+  border: 2px dashed #c7d2fe;
+  border-radius: 18px;
+  padding: 28px 18px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.draw-emoji {
+  font-size: 40px;
+  margin-bottom: 6px;
+}
+
+.draw-result {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--sidebar);
+}
+
+.draw-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.checkbox-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.history-item {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+/* KELOMPOK */
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.group-box {
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.group-box h4 {
+  color: var(--primary);
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.group-box ol {
+  padding-left: 18px;
+  font-size: 13.5px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 24px 12px;
+  font-size: 13.5px;
+  width: 100%;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 12.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+@media (max-width: 960px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid, .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    transform: translateX(-100%);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 30;
+  }
+  .menu-toggle { display: inline-block; }
+  .content-area { padding: 18px 16px; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Overlay Mobile -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="tutupSidebar()"></div>
+
+    <!-- SIDEBAR NAVIGASI -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand-box">
+        <div class="brand-icon">🎓</div>
+        <div>
+          <div class="brand-title">Proyek Kelompok 1</div>
+          <div class="brand-sub">Pemrograman Web • Statistika B 2025</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Navigasi Utama">
+        <button class="nav-btn active" data-page="beranda" onclick="pindahHalaman('beranda')">
+          <span class="nav-ico">🏠</span>
+          <span class="nav-text">Beranda</span>
+        </button>
+        <button class="nav-btn" data-page="voting" onclick="pindahHalaman('voting')">
+          <span class="nav-ico">🗳️</span>
+          <span class="nav-text">Voting &amp; Ketua</span>
+          <span class="nav-badge" id="badgeKandidat">0</span>
+        </button>
+        <button class="nav-btn" data-page="undian" onclick="pindahHalaman('undian')">
+          <span class="nav-ico">🎰</span>
+          <span class="nav-text">Undian Nama Acak</span>
+          <span class="nav-badge" id="badgeUndian">0</span>
+        </button>
+        <button class="nav-btn" data-page="kelompok" onclick="pindahHalaman('kelompok')">
+          <span class="nav-ico">🧩</span>
+          <span class="nav-text">Bagi Kelompok</span>
+          <span class="nav-badge" id="badgeKelompok">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="course-pill">
+          <strong>📚 Mata Kuliah Pemrograman Web</strong>
+          <span>Kelas Statistika B • Angkatan 2025</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="bukaSidebar()" aria-label="Buka Menu">☰</button>
+          <div>
+            <h1 id="topbarTitle">Beranda — Proyek Kelompok 1</h1>
+            <p class="topbar-sub">Mata Kuliah Pemrograman Web — Statistika B 2025</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="status-pill" id="topbarStatus">🟢 Voting Dibuka</span>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ==================== HALAMAN 1: BERANDA ==================== -->
+        <section id="page-beranda" class="page active">
+          <div class="hero-card">
+            <div class="hero-badge">✨ Mata Kuliah Pemrograman Web — Statistika B 2025</div>
+            <h2>Selamat Datang di Proyek Kelompok 1 🎉</h2>
+            <p>
+              Platform utilitas kelas interaktif untuk <strong>Pemilihan Ketua &amp; Voting (1 Orang 1 Suara)</strong>,
+              <strong>Undian Nama Acak</strong>, dan <strong>Pembagi Kelompok Otomatis</strong>.
+              Setiap fitur punya input datanya masing-masing sehingga praktis dipakai langsung di kelas.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="pindahHalaman('voting')">🗳️ Mulai Voting</button>
+              <button class="btn btn-secondary" onclick="pindahHalaman('undian')">🎰 Undian Nama Acak</button>
+              <button class="btn btn-outline" onclick="pindahHalaman('kelompok')">🧩 Bagi Kelompok</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon bg-orange">🗳️</div>
+              <div>
+                <div class="stat-label">Total Suara Masuk</div>
+                <div class="stat-val" id="statSuara">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-blue">👤</div>
+              <div>
+                <div class="stat-label">Kandidat Voting</div>
+                <div class="stat-val" id="statKandidat">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-purple">🎰</div>
+              <div>
+                <div class="stat-label">Riwayat Undian</div>
+                <div class="stat-val" id="statUndian">0</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-green">🧩</div>
+              <div>
+                <div class="stat-label">Kelompok Terbentuk</div>
+                <div class="stat-val" id="statKelompok">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-grid">
+            <div class="feature-card" onclick="pindahHalaman('voting')">
+              <div class="feature-ico">🗳️</div>
+              <h3>1. Voting &amp; Ketua Kelas</h3>
+              <p>Sistem 1 orang 1 suara anti-duplikat, manajemen kandidat dinamis, buka/tutup sesi, serta grafik perolehan suara.</p>
+              <span class="feature-link">Buka Halaman Voting →</span>
+            </div>
+            <div class="feature-card" onclick="pindahHalaman('undian')">
+              <div class="feature-ico">🎰</div>
+              <h3>2. Undian Nama Acak</h3>
+              <p>Masukkan nama langsung atau tempel banyak nama, lalu kocok 1–3 pemenang dengan opsi kecualikan nama terpilih.</p>
+              <span class="feature-link">Buka Halaman Undian →</span>
+            </div>
+            <div class="feature-card" onclick="pindahHalaman('kelompok')">
+              <div class="feature-ico">🧩</div>
+              <h3>3. Pembagi Kelompok Acak</h3>
+              <p>Masukkan daftar nama, bagi berdasarkan jumlah kelompok atau maksimal anggota, lalu salin ke WA atau unduh CSV.</p>
+              <span class="feature-link">Buka Halaman Kelompok →</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== HALAMAN 2: VOTING & KETUA ==================== -->
+        <section id="page-voting" class="page">
+          <div class="subtab-bar">
+            <button class="subtab-btn active" id="subBtnBilik" onclick="gantiSubTabVoting('bilik')">🗳️ Bilik Suara (Pemilih)</button>
+            <button class="subtab-btn" id="subBtnAdmin" onclick="gantiSubTabVoting('admin')">⚙️ Kelola Kandidat &amp; Rekap (Admin)</button>
+          </div>
+
+          <!-- SUB-TAB BILIK SUARA -->
+          <div id="subVotingBilik" class="subtab-panel active">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3 id="judulSesiVotingTampil">Pemilihan Ketua Kelas</h3>
+                  <span class="badge-status" id="badgeStatusVoting">Dibuka</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="inputNamaPemilih">Nama Pemilih (1 Orang = 1 Suara)</label>
+                  <input type="text" id="inputNamaPemilih" placeholder="Ketik nama lengkap Anda..." />
+                </div>
+
+                <div class="form-group">
+                  <label>Pilih Kandidat:</label>
+                  <div id="daftarKartuKandidat" class="candidate-grid"></div>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="kirimSuara()">✅ Kirim Suara Sekarang</button>
+                <p id="pesanBilikSuara" class="feedback-msg"></p>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>📢 Pengumuman &amp; Status Sesi</h3>
+                </div>
+                <div class="announcement-box" id="boxPengumumanVoting">
+                  Pemungutan suara sedang berlangsung.
+                </div>
+
+                <div id="areaHasilAkhirPemilih" style="display:none; margin-top: 18px;">
+                  <h4>📊 Hasil Akhir Perolehan Suara</h4>
+                  <div id="tabelHasilPemilih"></div>
+                  <div id="grafikHasilPemilih" class="bar-chart"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB ADMIN & REKAP -->
+          <div id="subVotingAdmin" class="subtab-panel">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-head">
+                  <h3>⚙️ Pengaturan Voting &amp; Kandidat</h3>
+                </div>
+
+                <div class="form-group">
+                  <label for="inputJudulVoting">Judul Pemilihan</label>
+                  <div class="input-row">
+                    <input type="text" id="inputJudulVoting" placeholder="Contoh: Pemilihan Ketua Tingkat" />
+                    <button class="btn btn-secondary" onclick="simpanJudulVoting()">Simpan</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="inputTambahKandidat">Tambah Kandidat Baru</label>
+                  <div class="input-row">
+                    <input type="text" id="inputTambahKandidat" placeholder="Nama kandidat..." />
+                    <button class="btn btn-primary" onclick="tambahKandidat()">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="btn-row" style="margin-top: 16px;">
+                  <button class="btn btn-warning" id="btnToggleSesiVoting" onclick="toggleStatusVoting()">🔒 Tutup Pemungutan Suara</button>
+                  <button class="btn btn-danger-outline" onclick="resetSemuaSuara()">🔄 Reset Suara</button>
+                </div>
+                <p id="pesanAdminVoting" class="feedback-msg"></p>
+
+                <hr class="divider" />
+                <h4>Daftar Kandidat &amp; Rekap Langsung</h4>
+                <div id="tabelAdminKandidat"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>📈 Grafik Live &amp; Daftar Pemilih</h3>
+                </div>
+                <div id="grafikAdminVoting" class="bar-chart"></div>
+
+                <hr class="divider" />
+                <h4>🧾 Daftar Nama yang Sudah Memilih (<span id="jumlahPemilihAdmin">0</span>)</h4>
+                <div id="tabelDaftarPemilih" class="scroll-box"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== HALAMAN 3: UNDIAN NAMA ACAK ==================== -->
+        <section id="page-undian" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>🎰 Kocok Nama Acak</h3>
+                <span class="tag" id="tagKandidatUndian">0 Tersedia</span>
+              </div>
+
+              <div class="draw-stage" id="layarUndian">
+                <div class="draw-emoji">🎲</div>
+                <div class="draw-result" id="hasilUndianTeks">Siap Mengundi!</div>
+                <div class="draw-sub" id="hasilUndianSub">Tambahkan nama di panel sebelah kanan lalu tekan kocok</div>
+              </div>
+
+              <div class="controls-row">
+                <div class="form-group" style="margin:0; flex:1;">
+                  <label for="jumlahAmbilUndian">Ambil Sekaligus</label>
+                  <select id="jumlahAmbilUndian">
+                    <option value="1">1 Orang</option>
+                    <option value="2">2 Orang</option>
+                    <option value="3">3 Orang</option>
+                  </select>
+                </div>
+                <label class="checkbox-card">
+                  <input type="checkbox" id="cekKecualikanTerpilih" checked />
+                  <span>Kecualikan yang sudah terpilih</span>
+                </label>
+              </div>
+
+              <div class="btn-row" style="margin-top: 16px;">
+                <button class="btn btn-primary btn-lg" id="btnMulaiUndian" onclick="mulaiUndianAcak()">🎲 Kocok Nama Sekarang!</button>
+                <button class="btn btn-outline" onclick="resetStatusTerpilihUndian()">🔄 Reset Status</button>
+              </div>
+              <p id="pesanUndian" class="feedback-msg"></p>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>✍️ Daftar Nama Undian (<span id="totalNamaUndianHeader">0</span>)</h3>
+                <button class="btn btn-sm btn-danger-outline" onclick="kosongkanDaftarUndian()">🗑️ Kosongkan</button>
+              </div>
+
+              <div class="form-group">
+                <label for="inputNamaUndian">Tambah Nama Cepat</label>
+                <div class="input-row">
+                  <input type="text" id="inputNamaUndian" placeholder="Ketik nama lalu Enter..." />
+                  <button class="btn btn-secondary" onclick="tambahNamaUndian()">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <button class="btn btn-sm btn-outline" onclick="toggleMassalBox('boxMassalUndian')">📋 Tempel Banyak Nama</button>
+                <div id="boxMassalUndian" style="display:none; margin-top:10px;">
+                  <textarea id="areaMassalUndian" rows="3" placeholder="1 baris = 1 nama..."></textarea>
+                  <button class="btn btn-sm btn-primary" style="margin-top:6px;" onclick="tambahMassalUndian()">Simpan Semua</button>
+                </div>
+              </div>
+
+              <div id="chipPesertaUndian" class="chip-container compact"></div>
+
+              <hr class="divider" />
+              <div class="card-head">
+                <h4>🏆 Riwayat Pemenang Undian</h4>
+                <button class="btn btn-sm btn-danger-outline" onclick="hapusRiwayatUndian()">Hapus Riwayat</button>
+              </div>
+              <div id="listRiwayatUndian" class="history-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== HALAMAN 4: BAGI KELOMPOK ==================== -->
+        <section id="page-kelompok" class="page">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>🧩 Pengaturan Pembagian Kelompok</h3>
+                <span class="tag" id="tagTotalKelompokPeserta">0 Nama</span>
+              </div>
+
+              <div class="controls-row">
+                <div class="form-group" style="flex:1; margin:0;">
+                  <label for="modeBagiKelompok">Mode Pembagian</label>
+                  <select id="modeBagiKelompok">
+                    <option value="jumlah_kelompok">Berdasarkan Jumlah Kelompok</option>
+                    <option value="maks_anggota">Berdasarkan Maks. Anggota / Kelompok</option>
+                  </select>
+                </div>
+                <div class="form-group" style="width:130px; margin:0;">
+                  <label for="nilaiBagiKelompok">Nilai</label>
+                  <input type="number" id="nilaiBagiKelompok" min="1" value="4" />
+                </div>
+              </div>
+
+              <div class="btn-row" style="margin-top: 16px;">
+                <button class="btn btn-primary" onclick="bagiKelompokAcak()">🔀 Acak &amp; Bagi Kelompok</button>
+                <button class="btn btn-secondary" onclick="salinKelompokWA()">📋 Salin Teks WA</button>
+                <button class="btn btn-outline" onclick="unduhKelompokCSV()">⬇️ Unduh CSV</button>
+              </div>
+              <p id="pesanKelompok" class="feedback-msg"></p>
+
+              <hr class="divider" />
+              <div class="card-head" style="margin-bottom:8px;">
+                <label for="inputNamaKelompok" style="margin:0;">Daftar Nama untuk Dibagi (<span id="totalNamaKelompokHeader">0</span>)</label>
+                <button class="btn btn-sm btn-danger-outline" onclick="kosongkanDaftarKelompok()">🗑️ Kosongkan</button>
+              </div>
+              <div class="form-group">
+                <div class="input-row">
+                  <input type="text" id="inputNamaKelompok" placeholder="Ketik nama lalu Enter..." />
+                  <button class="btn btn-secondary" onclick="tambahNamaKelompok()">+ Tambah</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <button class="btn btn-sm btn-outline" onclick="toggleMassalBox('boxMassalKelompok')">📋 Tempel Banyak Nama</button>
+                <div id="boxMassalKelompok" style="display:none; margin-top:10px;">
+                  <textarea id="areaMassalKelompok" rows="3" placeholder="1 baris = 1 nama..."></textarea>
+                  <button class="btn btn-sm btn-primary" style="margin-top:6px;" onclick="tambahMassalKelompok()">Simpan Semua</button>
+                </div>
+              </div>
+
+              <div id="chipPesertaKelompok" class="chip-container compact"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>📦 Hasil Pembagian Kelompok</h3>
+                <button class="btn btn-sm btn-danger-outline" onclick="hapusHasilKelompok()">Reset Hasil</button>
+              </div>
+              <div id="wadahHasilKelompok" class="groups-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        Proyek Kelompok 1 • Mata Kuliah Pemrograman Web — Statistika B 2025
+      </footer>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- PEMISAHAN MODUL JAVASCRIPT -->
+  <script src="js/state.js"></script>
+  <script src="js/voting.js"></script>
+  <script src="js/undian.js"></script>
+  <script src="js/kelompok.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
